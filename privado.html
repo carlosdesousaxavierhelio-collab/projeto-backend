@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Página Privada</title>
+
+
+
+<style>
+
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:Arial,sans-serif;
+
+}
+
+
+
+body{
+
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#f4f4f4;
+
+
+}
+
+
+
+
+.container{
+
+
+    background:white;
+
+    width:400px;
+
+    padding:30px;
+
+    text-align:center;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+
+}
+
+
+
+
+h1{
+
+
+    color:#007bff;
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+
+p{
+
+
+    font-size:18px;
+
+    margin-bottom:25px;
+
+
+}
+
+
+
+
+button{
+
+
+    width:100%;
+
+    padding:12px;
+
+    background:#dc3545;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+
+}
+
+
+
+button:hover{
+
+
+    background:#a71d2a;
+
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+
+<body>
+
+
+
+
+<div class="container">
+
+
+
+<h1>Área Privada</h1>
+
+
+
+<p id="usuario">
+
+Usuário autenticado
+
+</p>
+
+
+
+<p>
+
+Acesso permitido somente com token.
+
+</p>
+
+
+
+<button onclick="sair()">
+
+Sair
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+
+// verifica se existe token salvo
+
+const token = localStorage.getItem("token");
+
+
+
+
+// bloqueia acesso sem token
+
+if(!token){
+
+
+    window.location.href = "login.html";
+
+
+}
+
+
+
+
+
+
+function sair(){
+
+
+
+    // remove token
+
+
+    localStorage.removeItem("token");
+
+
+
+    // volta para login
+
+
+    window.location.href="login.html";
+
+
+
+}
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Página Inicial</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f4f4f4;
+      }
+
+      header {
+        background: #007bff;
+
+        color: white;
+
+        padding: 20px;
+
+        text-align: center;
+      }
+
+      nav {
+        background: white;
+
+        padding: 15px;
+
+        text-align: center;
+      }
+
+      nav a {
+        margin: 0 15px;
+
+        text-decoration: none;
+
+        color: #007bff;
+
+        font-weight: bold;
+      }
+
+      .principal {
+        text-align: center;
+
+        padding: 30px;
+      }
+
+      h1 {
+        color: #333;
+
+        margin-bottom: 20px;
+      }
+
+      /* TABELA */
+
+      table {
+        width: 90%;
+
+        margin: 30px auto;
+
+        border-collapse: collapse;
+
+        background: white;
+
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      th {
+        background: #007bff;
+
+        color: white;
+
+        padding: 12px;
+      }
+
+      td {
+        padding: 12px;
+
+        border-bottom: 1px solid #ddd;
+
+        text-align: center;
+      }
+
+      tr:hover {
+        background: #f1f1f1;
+      }
+
+      button {
+        padding: 10px 20px;
+
+        border: none;
+
+        background: #007bff;
+
+        color: white;
+
+        border-radius: 8px;
+
+        cursor: pointer;
+      }
+
+      tbody tr {
+        cursor: pointer;
+      }
+
+      tbody tr:hover {
+        background: #dbeafe;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h2>Meu Sistema</h2>
+    </header>
+
+    <nav>
+      <a href="index.html">Início</a>
+
+      <a href="cadastro.html">Cadastro</a>
+
+      <a href="login.html">Login</a>
+    </nav>
+
+    <section class="principal">
+      <h1>Usuários cadastrados</h1>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+
+            <th>Nome</th>
+
+            <th>Email</th>
+          </tr>
+        </thead>
+
+        <tbody id="tabelaUsuarios"></tbody>
+      </table>
+    </section>
+
+    <script>
+      const API = "http://127.0.0.1:8000/usuarios";
+
+      async function carregarUsuarios() {
+        try {
+          const resposta = await fetch(API);
+
+          const dados = await resposta.json();
+
+          const tabela = document.getElementById("tabelaUsuarios");
+
+          tabela.innerHTML = "";
+
+          dados.objeto.forEach((usuario) => {
+            tabela.innerHTML += `
+
+
+            <tr onclick="abrirUsuario(${usuario.id})">
+
+
+                <td>${usuario.id}</td>
+
+
+                <td>${usuario.nome}</td>
+
+
+                <td>${usuario.email}</td>
+
+
+            </tr>
+
+
+            `;
+          });
+        } catch (error) {
+          console.log("Erro ao buscar usuários:", error);
+        }
+      }
+
+      function abrirUsuario(id) {
+        window.location.href = "usuario.html?id=" + id;
+      }
+
+      carregarUsuarios();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Login</title>
+
+
+
+<style>
+
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:Arial,sans-serif;
+
+}
+
+
+
+body{
+
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#f4f4f4;
+
+
+}
+
+
+
+
+.login{
+
+
+    background:white;
+
+    width:350px;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+
+}
+
+
+
+h2{
+
+
+    text-align:center;
+
+    color:#007bff;
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+
+input{
+
+
+    width:100%;
+
+    padding:12px;
+
+    margin:10px 0;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+
+}
+
+
+
+
+button{
+
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:15px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#007bff;
+
+    color:white;
+
+    cursor:pointer;
+
+
+}
+
+
+
+button:hover{
+
+
+    background:#0056b3;
+
+
+}
+
+
+
+
+#mensagem{
+
+
+    text-align:center;
+
+    margin-top:15px;
+
+    font-weight:bold;
+
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+
+<div class="login">
+
+
+<h2>Login</h2>
+
+
+
+<input 
+type="email"
+id="email"
+placeholder="Digite seu email">
+
+
+
+<input 
+type="password"
+id="senha"
+placeholder="Digite sua senha">
+
+
+
+
+
+<button onclick="login()">
+
+Entrar
+
+</button>
+
+
+
+
+<p id="mensagem"></p>
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+
+const API = "http://localhost:8000/usuarios/login";
+
+
+
+
+
+async function login(){
+
+
+
+    let email = document.getElementById("email").value;
+
+
+    let senha = document.getElementById("senha").value;
+
+
+    let mensagem = document.getElementById("mensagem");
+
+
+
+
+
+    const dadosLogin = {
+
+
+        email: email,
+
+
+        senha: senha
+
+
+    };
+
+
+
+
+
+
+    try{
+
+
+        const resposta = await fetch(API,{
+
+
+
+            method:"POST",
+
+
+
+            headers:{
+
+
+                "Content-Type":"application/json"
+
+
+            },
+
+
+
+            body:JSON.stringify(dadosLogin)
+
+
+
+        });
+
+
+
+
+
+
+        const dados = await resposta.json();
+
+
+
+
+
+        if(resposta.ok){
+
+
+
+            // salva token
+
+            localStorage.setItem(
+                "token",
+                dados.access_token
+            );
+
+
+
+
+
+            mensagem.innerHTML="Login realizado!";
+
+
+            mensagem.style.color="green";
+
+
+
+
+
+            setTimeout(()=>{
+
+
+                window.location.href="privado.html";
+
+
+            },1000);
+
+
+
+
+        }else{
+
+
+
+            mensagem.innerHTML="Email ou senha inválidos";
+
+
+            mensagem.style.color="red";
+
+
+        }
+
+
+
+
+    }catch(error){
+
+
+
+        mensagem.innerHTML="Erro ao conectar com API";
+
+
+        mensagem.style.color="red";
+
+
+        console.log(error);
+
+
+    }
+
+
+
+}
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+
+</html>

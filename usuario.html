@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dados do Usuário</title>
+
+
+<style>
+
+body{
+
+    font-family:Arial;
+
+    background:#f4f4f4;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100vh;
+
+}
+
+
+.card{
+
+    background:white;
+
+    padding:30px;
+
+    width:350px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 20px #ccc;
+
+}
+
+
+h2{
+
+    text-align:center;
+
+    color:#007bff;
+
+}
+
+
+p{
+
+    font-size:18px;
+
+    margin:15px;
+
+}
+
+
+button{
+
+    width:100%;
+
+    padding:12px;
+
+    background:#007bff;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="card">
+
+
+<h2>Dados do Usuário</h2>
+
+
+<p id="id"></p>
+
+<p id="nome"></p>
+
+<p id="email"></p>
+
+
+<button onclick="voltar()">
+
+Voltar
+
+</button>
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+const API = "http://localhost:8000/usuarios";
+
+
+
+// pega o id da URL
+
+const parametros = new URLSearchParams(window.location.search);
+
+
+const idUsuario = parametros.get("id");
+
+
+
+
+async function carregarUsuario(){
+
+
+    try{
+
+
+        const resposta = await fetch(API + "/" + idUsuario);
+
+
+
+        const dados = await resposta.json();
+
+
+
+        // pega o usuário dentro do objeto
+
+        const usuario = dados.objeto;
+
+
+
+        document.getElementById("id").innerHTML = 
+        "ID: " + usuario.id;
+
+
+
+        document.getElementById("nome").innerHTML = 
+        "Nome: " + usuario.nome;
+
+
+
+        document.getElementById("email").innerHTML = 
+        "Email: " + usuario.email;
+
+
+
+    }
+
+
+    catch(error){
+
+
+        console.log("Erro ao buscar usuário:", error);
+
+
+    }
+
+
+}
+
+
+
+
+
+function voltar(){
+
+
+    window.location.href="index.html";
+
+
+}
+
+
+
+
+
+carregarUsuario();
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
